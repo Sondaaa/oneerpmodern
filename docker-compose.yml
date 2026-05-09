@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+
+  app:
+    build: .
+    container_name: laravel_app
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    command: tail -f /dev/null
+
+  composer:
+    image: composer:latest
+    container_name: laravel_composer
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+
+  postgres:
+    image: postgres:15
+    container_name: laravel_postgres
+    environment:
+      POSTGRES_DB: erp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: fnmdcm2010
+    ports:
+      - "5433:5432"
